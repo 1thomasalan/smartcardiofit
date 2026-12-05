@@ -338,7 +338,8 @@ body>.page{padding:0;max-width:none;display:block}
 #map{background:linear-gradient(90deg,#1c2a4a99,#1c2a4a33 30%,#1c2a4a33 70%,#1c2a4a99),linear-gradient(#1c2a4a55,#1c2a4a22 40%,#1c2a4a55),url(map-bg.jpg) center 100%/cover no-repeat,var(--ind)}
 #map .x-hud{position:relative;z-index:4}
 .x-node b,.x-node em{text-shadow:0 2px 4px #000c,0 0 10px #000a}
-.x-node>span:last-child{background:#16203a73;padding:6px 12px;border-radius:14px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.x-node>span:last-child{background:#16203a73;padding:6px 12px;border-radius:14px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);min-width:0;max-width:calc(100% - 100px)}
+.x-node em{display:block;overflow-wrap:anywhere}
 .x-path{z-index:2}
 .x-node .x-orb{animation:x-float 3.2s ease-in-out infinite}
 .x-node:nth-child(3n) .x-orb{animation-delay:-1.1s}.x-node:nth-child(3n+1) .x-orb{animation-delay:-2.2s}
@@ -725,7 +726,7 @@ function showMap(){show("map");hud();$("journey").hidden=true;$("quests").hidden
     const b=document.createElement("button");b.className="x-node"+(open?"":" lock")+(n.cafe?" cafe":"")+(n.boss?" boss":"")+(cur?" cur":"");
     b.innerHTML=`<span class="x-orb${[...n.icon].length>1?" two":""}">${open?n.icon:"🔒"}${done?'<span class="x-star">★</span>':""}${bst?`<span class="x-rb r-${bst.r}" title="Best rank">${bst.r}</span>`:""}</span><span><b>${n.id}. ${n.name}</b><em>${n.sub}${bst?" · best "+pad(bst.s):""}</em></span>`;
     b.onclick=()=>{if(!open)return toast("<div>🔒 <b>Locked</b><br><small>Clear the stage before it to open this one.</small></div>");n.cafe?startCafe():startBattle(n.id)};
-    if(cur)b.querySelector(".x-orb").insertAdjacentHTML("beforeend",'<img class="x-me" src="kanachan.png" alt="">');
+    if(cur)b.querySelector(".x-orb").insertAdjacentHTML("beforeend",'<img class="x-me" src="kanachan.png" alt="" aria-hidden="true">');
     p.appendChild(b)});
   const c=p.querySelector(".x-node.cur");if(c)requestAnimationFrame(()=>{try{c.scrollIntoView({block:"center"})}catch(e){}mapPar()});else mapPar();}
 // parallax: bottom of path shows the shrine, top shows the sky
