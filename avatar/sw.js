@@ -1,5 +1,5 @@
 // Alfie service worker — scope: /smartcardiofit/avatar/
-const VERSION = 'alfie-v1';
+const VERSION = 'alfie-v2';
 // Models are cached by filename (batman-epic-v3b.glb etc.); bump MODELS only if a .glb is ever replaced in place.
 const MODELS = 'cave-models';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
@@ -20,6 +20,8 @@ self.addEventListener('fetch', (e) => {
   const sameScope = url.origin === location.origin && url.pathname.startsWith(new URL('./', self.registration.scope).pathname);
   const cdn = /(^|\.)jsdelivr\.net$|fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameScope && !cdn) return;
+  // podcast/ experiment: always straight from the network, never cached by this worker
+  if (sameScope && url.pathname.includes('/podcast/')) return;
   if (sameScope && /\.glb$/.test(url.pathname)) {
     // Avatar model: cache first (filename is versioned, e.g. batman-epic-v3b.glb), so the phone doesn't re-download ~13 MB.
     e.respondWith(caches.open(MODELS).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
