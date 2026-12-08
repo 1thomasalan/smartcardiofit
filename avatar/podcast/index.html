@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Tech Brief with Alfie</title>
+  <meta name="theme-color" content="#050a14">
+  <meta name="description" content="Alfie reads today's Tech Brief. Experiment, one story.">
+  <link rel="icon" href="../icon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" as="image" href="../alfie-body.webp">
+  <link rel="preload" as="image" href="../alfie-head.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="podcast.css?v=3">
+</head>
+<body data-seg="pre">
+  <div class="space" aria-hidden="true">
+    <div class="space__img" id="spaceImg"></div>
+    <canvas id="stars"></canvas>
+    <div class="space__vignette"></div>
+  </div>
+
+  <header class="show">
+    <a class="show__back" href="../" aria-label="Back to Alfie">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div class="show__titles">
+      <div class="show__kicker"><span class="onair"><i></i>On air</span> Experiment · 1 story</div>
+      <h1 class="show__name">The Tech Brief <em>with Alfie</em></h1>
+      <div class="show__date">Wed Dec 9, 2026</div>
+    </div>
+  </header>
+
+  <!-- Alfie (same 2.5D rig as the main app), positioned in screen space by the episode timeline -->
+  <div class="rig" id="rig">
+    <div class="bot" id="bot" aria-label="Alfie">
+      <div class="bot__float" id="botFloat">
+        <canvas class="bot__fx" id="thrust"></canvas>
+        <img class="bot__layer" src="../alfie-body.webp" alt="" draggable="false">
+        <div class="bot__head" id="botHead">
+          <img class="bot__layer" src="../alfie-head.webp" alt="" draggable="false">
+          <div class="visor"><canvas id="face"></canvas><div class="visor__scan"></div></div>
+        </div>
+        <i class="hand-anchor" id="handAnchor"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Holo story card (positioned at Alfie's hand every frame) -->
+  <svg class="beam" id="beam" aria-hidden="true"><polygon id="beamPoly"/></svg>
+  <article class="card" id="card" aria-hidden="true">
+    <div class="card__in" id="cardIn">
+      <div class="card__img"><img src="story.webp" alt="Google's Nano Banana 3 announcement image"></div>
+      <div class="card__body">
+        <div class="card__tag">AI product · Google</div>
+        <h2 class="card__head">Google's Nano Banana 3 edits one object, splits layers and makes transparent backgrounds</h2>
+        <div class="card__stat"><b>8K</b><span>Upscale up to 8K; native output is 1K and 2K, Google says</span></div>
+        <a class="card__btn" id="cardBtn" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Read the story <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="card__src">Source: Google, The Keyword</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Twin rig drawn ABOVE the card: just Alfie's hand, so his fingers sit in front of the card -->
+  <div class="rig rig--twin" id="rigTwin" aria-hidden="true">
+    <div class="bot" id="botTwin"><div class="bot__float" id="floatTwin"><img class="hand-over" src="hand.webp" alt=""></div></div>
+  </div>
+
+  <section class="player" id="player">
+    <div class="captions"><p class="captions__line" id="caption"></p></div>
+    <div class="deck">
+      <button class="pp" id="btnPlay" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <div class="track">
+        <div class="track__row"><span id="tCur">0:00</span><span class="track__seg" id="segLabel">Intro</span><span id="tTot">1:04</span></div>
+        <div class="bar" id="bar" role="slider" aria-label="Episode progress" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+          <div class="bar__fill" id="barFill"></div><div class="bar__ticks" id="ticks"></div><div class="bar__knob" id="barKnob"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gate" id="gate">
+    <div class="gate__inner">
+      <div class="gate__kicker">Episode · Wed Dec 9, 2026</div>
+      <h1>The Tech Brief</h1>
+      <p class="gate__sub">Alfie reads today's lead story. About a minute.</p>
+      <button id="btnStart" class="gate__btn" disabled>
+        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span id="startLabel">Tuning in…</span>
+      </button>
+      <p class="gate__note">Sound on · tap to start</p>
+    </div>
+  </div>
+
+  <script src="podcast.js?v=3"></script>
+</body>
+</html>
